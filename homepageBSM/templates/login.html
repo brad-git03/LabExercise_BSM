@@ -1,0 +1,149 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>InsightFlow CRM Login</title>
+    <style>
+        /* Define colors from the Sales Homepage */
+        :root {
+            --primary-blue: #007bff; /* Bright, professional blue */
+            --secondary-blue: #0056b3; 
+            --background-light: #e6f7ff; /* Light blue background from Homepage */
+            --text-dark: #2c3e50;
+        }
+
+        /* 1. Base Styles & Centering */
+        body {
+            /* Updated Font and Background */
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background-light); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: var(--text-dark); /* Applied dark text color */
+        }
+
+        /* 2. Login Card Styling (Updated to match homepage card style) */
+        .card {
+            background: white;
+            padding: 40px; /* Increased padding */
+            border-radius: 12px; /* Smoother corners */
+            /* Matched homepage shadow style */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+            width: 350px; /* Slightly wider */
+            text-align: left;
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        /* 3. Form Field Styling (Enhanced Spacing) */
+        .field {
+            margin-bottom: 20px; /* Increased margin */
+        }
+
+        label {
+            display: block;
+            font-weight: 600; /* Semi-bold */
+            margin-bottom: 8px; /* Increased margin */
+            color: var(--text-dark);
+            font-size: 0.95em;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px; /* Larger padding for better touch targets */
+            border: 1px solid #dcdcdc; /* Lighter border */
+            border-radius: 8px; /* Smoother corners */
+            box-sizing: border-box; 
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus {
+            border-color: var(--primary-blue); /* Highlights focus with brand color */
+            outline: none;
+        }
+        
+        /* 4. Button Styling (Updated to brand primary color) */
+        button {
+            width: 100%;
+            padding: 14px; /* Larger padding */
+            background: var(--primary-blue); /* Primary brand blue */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 20px; /* Added spacing above the button */
+        }
+        
+        button:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-1px);
+        }
+
+        /* 5. Error Message Style */
+        .error-message {
+            color: #e74c3c; /* Red for errors */
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        /* 6. Added link styling for professionalism */
+        .forgot-password {
+            display: block;
+            text-align: right;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        
+        .forgot-password a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>🔑 Client Login</h2>
+
+        <p class="error-message"></p>
+
+        <form method="post">
+            {% comment %} This tag is for Django/Python framework. It will be ignored in plain HTML. {% endcomment %}
+            {% comment %} {% csrf_token %} {% endcomment %} 
+
+            <div class="field">
+                <label for="id_email">Email</label>
+                <input type="email" name="email" id="id_email" required placeholder="name@company.com">
+            </div>
+            <div class="field">
+                <label for="id_password">Password</label>
+                <input type="password" name="password" id="id_password" required placeholder="Enter your secure password">
+            </div>
+            
+            <div class="forgot-password">
+                <a href="#">Forgot Password?</a>
+            </div>
+            
+            <button type="submit">Login to Dashboard</button>
+        </form>
+    </div>
+</body>
+
+</html>
